@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>동행복권 로또 6/45 번호 추천기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">동행복권 LOTTO 6/45</div>
+      <h1>로또 6/45 번호 추천기</h1>
+      <p class="subtitle">
+        총 <strong>8,145,060</strong>가지 조합 중 시드(Seed)를 기반으로 고르게 무작위 번호를 추출합니다.
+      </p>
+    </header>
+
+    <section class="card control-card">
+      <label for="seedInput" class="input-label">시드(자연수) 입력</label>
+      <div class="seed-row">
+        <div class="input-wrap">
+          <input
+            type="number"
+            id="seedInput"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            placeholder="자연수를 입력하세요 (예: 1, 20261219)"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSeedBtn" class="btn-clear" aria-label="시드 삭제" title="삭제">
+            ✕
+          </button>
+        </div>
+      </div>
+      <p id="seedError" class="input-error" role="alert" hidden></p>
+      <button type="button" id="generateBtn" class="btn btn-primary">
+        추천번호 생성하기
+      </button>
+    </section>
+
+    <section class="card banner-card" aria-label="로또 추첨기 배너">
+      <canvas id="lottoCanvas" class="banner-canvas"></canvas>
+    </section>
+
+    <section class="card result-card" aria-live="polite">
+      <div class="result-meta">
+        <div class="meta-item">
+          <span class="meta-label">조합 순번</span>
+          <span class="meta-value" id="rankDisplay">- / 8,145,060</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">사용된 시드</span>
+          <span class="meta-value" id="usedSeedDisplay">-</span>
+        </div>
+      </div>
+
+      <p class="order-note">
+        ※ 조합 순번 기준: <strong>1번째</strong> [1, 2, 3, 4, 5, 6] ~ <strong>8,145,060번째</strong> [40, 41, 42, 43, 44, 45]
+      </p>
+    </section>
+
+    <section class="card history-card" id="historySection" hidden>
+      <div class="history-header">
+        <h2>최근 추천 기록</h2>
+        <button type="button" id="clearHistoryBtn" class="btn-text">기록 지우기</button>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>시드</th>
+              <th>조합 순번</th>
+              <th>추천번호</th>
+            </tr>
+          </thead>
+          <tbody id="historyList"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
